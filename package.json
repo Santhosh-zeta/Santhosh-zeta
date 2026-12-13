@@ -4,9 +4,9 @@
   "private": true,
   "description": "Portfolio of Santhosh V \u2014 full-stack, ML, mobile and DevOps engineer.",
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
