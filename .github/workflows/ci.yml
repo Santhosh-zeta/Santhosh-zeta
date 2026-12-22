@@ -9,6 +9,11 @@ on:
       - scripts/**
       - tests/**
       - assets/**
+      - app/**
+      - components/**
+      - lib/**
+      - package.json
+      - package-lock.json
       - .github/workflows/ci.yml
 
 permissions:
@@ -34,3 +39,19 @@ jobs:
           for kind in rich new empty; do
             python scripts/generate.py --sample "$kind" --out "$RUNNER_TEMP/preview-$kind" --today 2026-11-09
           done
+
+  website:
+    # The portfolio site. npm ci also fails when package.json and the lockfile
+    # drift apart, which is how a leftover dependency went unnoticed before.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run lint
+      - run: npm run build
